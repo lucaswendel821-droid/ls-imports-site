@@ -8,6 +8,14 @@ window.PRODUCTS = [
     {id:"xo-preta", name:"Calça jeans XO preta", brand:"XO", cat:"calcas", price:199.90, img:"img/jeans-preto.jpg", light:true},
     {id:"xo-cinza", name:"Calça jeans XO cinza marmorizada", brand:"XO", cat:"calcas", price:199.90, img:"img/jeans-cinza.jpg", light:true},
     {id:"xo-grafite", name:"Calça jeans XO grafite estonada", brand:"XO", cat:"calcas", price:199.90, img:"img/jeans-grafite.jpg", light:true},
+
+    // Bermudas Nike Praia. Lote de 6 unidades, pré-venda.
+    // Custo: R$45 + R$10,83 de frete rateado = R$55,83 cada. Venda R$119,90 (lucro R$64 por peça).
+    {id:"nike-praia-royal", name:"Bermuda Nike Praia azul royal", brand:"Nike Praia", cat:"calcas", price:119.90, img:"img/bermuda-nike-praia-royal.jpg", light:true, pre:true},
+    {id:"nike-praia-preta", name:"Bermuda Nike Praia preta", brand:"Nike Praia", cat:"calcas", price:119.90, img:"img/bermuda-nike-praia-preta.jpg", light:true, pre:true},
+    {id:"nike-praia-marinho", name:"Bermuda Nike Praia azul marinho", brand:"Nike Praia", cat:"calcas", price:119.90, img:"img/bermuda-nike-praia-marinho.jpg", light:true, pre:true},
+    {id:"nike-praia-azul", name:"Bermuda Nike Praia azul bic", brand:"Nike Praia", cat:"calcas", price:119.90, img:"img/bermuda-nike-praia-azul.jpg", light:true, pre:true},
+
     {id:"listrada-preta", name:"Camiseta listrada preta e branca", brand:"LS Seleção", cat:"camisetas", price:89.90, img:"img/listrada-preta.jpg", light:true},
     {id:"listrada-azul", name:"Camiseta listrada branca com azul claro", brand:"Celani", cat:"camisetas", price:79.90, compare:89.90, img:"img/listrada-azul.jpg", light:true, pre:true},
     {id:"listrada-vermelha", name:"Camiseta listrada branca com vermelho", brand:"Celani", cat:"camisetas", price:79.90, compare:89.90, img:"img/listrada-vermelha.jpg", light:true, pre:true, natal:true},

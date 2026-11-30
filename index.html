@@ -657,7 +657,7 @@ footer{background:var(--bg-2);border-top:1px solid var(--line);padding-block:56p
       renderFilters(); renderGrid(); renderBag();
     }catch(e){}
   }
-  const CATS = {camisetas:"Camisetas", moletons:"Moletons e jaquetas", calcas:"Calças", tenis:"Tênis"};
+  const CATS = {camisetas:"Camisetas", moletons:"Moletons e jaquetas", calcas:"Calças e bermudas", tenis:"Tênis"};
   const BRANDS = [...new Set(PRODUCTS.map(p=>p.brand))];
   const byId = id => PRODUCTS.find(p=>p.id===id);
   const brl = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
