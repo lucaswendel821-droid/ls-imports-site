@@ -122,7 +122,7 @@ button{font:inherit;cursor:pointer;border:0;border-radius:12px}
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const brl = v => v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
-  const CATS = {camisetas:"Camisetas", moletons:"Moletons e jaquetas", calcas:"Calças", tenis:"Tênis"};
+  const CATS = {camisetas:"Camisetas", moletons:"Moletons e jaquetas", calcas:"Calças", tenis:"Tênis", chinelos:"Chinelos"};
   const LOTE_TOTAL = (window.LOTE && window.LOTE.total) || 6;
 
   let PIN = "";
@@ -212,8 +212,9 @@ button{font:inherit;cursor:pointer;border:0;border-radius:12px}
         <div class="linha">
           <span class="rot">Pré-venda</span>
           <label class="sw"><input type="checkbox" data-pre ${pre?"checked":""} aria-label="Pré-venda de ${esc(p.name)}"><span></span></label>
-        </div>
+        </div>`}
 
+        ${(p.cat==="tenis"||p.cat==="chinelos") ? "" : `
         <div class="linha">
           <span class="rot">Acabou</span>
           <div class="tams">${TAMANHOS.map(t=>

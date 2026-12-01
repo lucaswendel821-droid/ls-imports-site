@@ -16,6 +16,13 @@ window.PRODUCTS = [
     {id:"nike-praia-marinho", name:"Bermuda Nike Praia azul marinho", brand:"Nike Praia", cat:"calcas", price:119.90, img:"img/bermuda-nike-praia-marinho.jpg", light:true, pre:true},
     {id:"nike-praia-azul", name:"Bermuda Nike Praia azul bic", brand:"Nike Praia", cat:"calcas", price:119.90, img:"img/bermuda-nike-praia-azul.jpg", light:true, pre:true},
 
+    // Chinelos slide Lacoste. Lote de 6 pares, pré-venda de dezembro.
+    // Custo: R$55 + R$6,67 de frete rateado = R$61,67 por par (lote todo: R$370).
+    // Pré-venda R$119,90 no Pix (lucro R$58,23 por par). Depois que chegar, desligar a
+    // pré-venda no painel põe o preço normal de R$129,90. No cartão em 3x: R$129,90.
+    {id:"lacoste-slide-off", name:"Chinelo Lacoste slide off white", brand:"Lacoste", cat:"chinelos", price:119.90, compare:129.90, card:129.90, img:"img/chinelo-slide-creme.jpg", light:true, pre:true},
+    {id:"lacoste-slide-preto", name:"Chinelo Lacoste slide preto", brand:"Lacoste", cat:"chinelos", price:119.90, compare:129.90, card:129.90, img:"img/chinelo-slide-preto.jpg", light:true, pre:true},
+
     {id:"listrada-preta", name:"Camiseta listrada preta e branca", brand:"LS Seleção", cat:"camisetas", price:89.90, img:"img/listrada-preta.jpg", light:true},
     {id:"listrada-azul", name:"Camiseta listrada branca com azul claro", brand:"Celani", cat:"camisetas", price:79.90, compare:89.90, img:"img/listrada-azul.jpg", light:true, pre:true},
     {id:"listrada-vermelha", name:"Camiseta listrada branca com vermelho", brand:"Celani", cat:"camisetas", price:79.90, compare:89.90, img:"img/listrada-vermelha.jpg", light:true, pre:true, natal:true},
