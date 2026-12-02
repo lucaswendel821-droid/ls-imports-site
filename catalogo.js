@@ -1,6 +1,9 @@
 // Catálogo da LS Imports. Carregado pelo site e pelo painel.
 // price = valor no Pix. compare = preço "de". card = valor no cartão quando for diferente.
 // Para adicionar uma peça nova, copie uma linha e troque os dados e a foto.
+// img  = foto do produto (a que aparece no card).
+// img2 = foto da peça no corpo (opcional). Quando existe, o card mostra ela
+//        ao passar o mouse, ou arrastando o dedo no celular, e ganha 2 bolinhas.
 window.PRODUCTS = [
     {id:"lacoste-jaqueta", name:"Jaqueta Lacoste preta", brand:"Lacoste", cat:"moletons", price:159.90, compare:199.00, card:199.00, img:"img/lacoste.jpg", light:true},
     {id:"tommy-qz-preto", name:"Quarter zip Tommy preto", brand:"Tommy Hilfiger", cat:"moletons", price:159.90, compare:199.00, card:199.00, img:"img/tommy-preto.jpg", light:true},
@@ -23,8 +26,8 @@ window.PRODUCTS = [
     {id:"lacoste-slide-off", name:"Chinelo Lacoste slide off white", brand:"Lacoste", cat:"chinelos", price:119.90, compare:129.90, card:129.90, img:"img/chinelo-slide-creme.jpg", light:true, pre:true},
     {id:"lacoste-slide-preto", name:"Chinelo Lacoste slide preto", brand:"Lacoste", cat:"chinelos", price:119.90, compare:129.90, card:129.90, img:"img/chinelo-slide-preto.jpg", light:true, pre:true},
 
-    {id:"listrada-preta", name:"Camiseta listrada preta e branca", brand:"LS Seleção", cat:"camisetas", price:89.90, img:"img/listrada-preta.jpg", light:true},
-    {id:"listrada-azul", name:"Camiseta listrada branca com azul claro", brand:"Celani", cat:"camisetas", price:79.90, compare:89.90, img:"img/listrada-azul.jpg", light:true, pre:true},
+    {id:"listrada-preta", name:"Camiseta listrada preta e branca", brand:"LS Seleção", cat:"camisetas", price:89.90, img:"img/listrada-preta.jpg", img2:"img/listrada-corpo.jpg", light:true},
+    {id:"listrada-azul", name:"Camiseta listrada branca com azul claro", brand:"Celani", cat:"camisetas", price:79.90, compare:89.90, img:"img/listrada-azul.jpg", img2:"img/listrada-azul-corpo.jpg", light:true, pre:true},
     {id:"listrada-vermelha", name:"Camiseta listrada branca com vermelho", brand:"Celani", cat:"camisetas", price:79.90, compare:89.90, img:"img/listrada-vermelha.jpg", light:true, pre:true, natal:true},
     {id:"lisa-vermelha", name:"Camiseta vermelha lisa", brand:"Celani", cat:"camisetas", price:79.90, compare:89.90, img:"img/lisa-vermelha.jpg", light:true, pre:true, natal:true},
     {id:"listrada-royal", name:"Camiseta listrada branca com azul royal", brand:"Celani", cat:"camisetas", price:79.90, compare:89.90, img:"img/listrada-royal.jpg", light:true, pre:true},

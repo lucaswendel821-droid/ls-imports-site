@@ -174,11 +174,22 @@ body.no-intro .hero-media img,body.no-intro .h1-line>span,body.no-intro .hero-su
 @media (min-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 16px}}
 @media (min-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .card{display:flex;flex-direction:column;min-width:0}
-.card-media{position:relative;display:grid;place-items:center;aspect-ratio:4/5;width:100%;overflow:hidden;background:var(--panel);cursor:zoom-in}
-.card-media img{width:76%;height:82%;object-fit:contain;filter:drop-shadow(0 16px 18px rgba(0,0,0,.5));transition:transform .6s var(--ease)}
-.card-media.light{background:#ededed}
+.card-media{position:relative;display:grid;place-items:center;aspect-ratio:4/5;width:100%;overflow:hidden;background:var(--panel);cursor:zoom-in;--dot:rgba(255,255,255,.35);--dot-on:#fff}
+.card-media img{grid-area:1/1;width:76%;height:82%;object-fit:contain;filter:drop-shadow(0 16px 18px rgba(0,0,0,.5));transition:transform .6s var(--ease),opacity .45s var(--ease)}
+.card-media.light{background:#ededed;--dot:rgba(5,6,6,.2);--dot-on:rgba(5,6,6,.72)}
 .card-media.light img{width:100%;height:100%;object-fit:cover;filter:none}
 .card:hover .card-media img{transform:translateY(-6px) scale(1.03)}
+/* segunda foto: a peça no corpo. Aparece no hover (desktop) ou arrastando o dedo (celular) */
+.card-media .alt{opacity:0}
+.card-media.show-alt .main{opacity:0}
+.card-media.show-alt .alt{opacity:1}
+@media (hover:hover){.card:hover .has-alt .main{opacity:0}.card:hover .has-alt .alt{opacity:1}}
+.dots{position:absolute;left:10px;bottom:10px;z-index:2;display:flex;gap:5px}
+.dots i{width:5px;height:5px;border-radius:50%;background:var(--dot);transition:background .3s var(--ease)}
+.dots i:first-child{background:var(--dot-on)}
+.card-media.show-alt .dots i:first-child{background:var(--dot)}
+.card-media.show-alt .dots i:last-child{background:var(--dot-on)}
+@media (hover:hover){.card:hover .has-alt .dots i:first-child{background:var(--dot)}.card:hover .has-alt .dots i:last-child{background:var(--dot-on)}}
 .tag{position:absolute;top:10px;left:10px;z-index:2;padding:4px 8px;font:600 11px var(--body);letter-spacing:.06em;text-transform:uppercase;background:var(--fg);color:var(--bg)}
 .tag.pre{background:var(--accent);color:var(--accent-ink)}
 .tag.out{background:var(--line-2);color:var(--soft)}
@@ -731,8 +742,9 @@ footer{background:var(--bg-2);border-top:1px solid var(--line);padding-block:56p
   }
   function card(p){
     return `<article class="card${p.soldout?" soldout":""}">
-      <div class="card-media cut${p.light?" light":""}" data-open-product="${p.id}" role="button" tabindex="0" aria-label="Ver ${esc(p.name)}">${tagOf(p)}
-        <img src="${p.img}" alt="${esc(p.name)}" loading="lazy">
+      <div class="card-media cut${p.light?" light":""}${p.img2?" has-alt":""}" data-open-product="${p.id}" role="button" tabindex="0" aria-label="Ver ${esc(p.name)}">${tagOf(p)}
+        <img class="main" src="${p.img}" alt="${esc(p.name)}" loading="lazy">
+        ${p.img2?`<img class="alt" src="${p.img2}" alt="${esc(p.name)} no corpo" loading="lazy"><span class="dots" aria-hidden="true"><i></i><i></i></span>`:""}
         <button class="quick" data-add="${p.id}" aria-label="Adicionar ${esc(p.name)} à sacola" ${p.soldout?"disabled":""}><svg><use href="#i-add"/></svg></button>
       </div>
       <div class="card-body"><span class="card-brand">${esc(p.brand)}</span><h3 class="card-name"><button data-open-product="${p.id}">${esc(p.name)}</button></h3>${priceOf(p)}</div>
@@ -827,6 +839,29 @@ footer{background:var(--bg-2);border-top:1px solid var(--line);padding-block:56p
     if(t.dataset.openProduct){ openProduct(t.dataset.openProduct); return; }
     if(t.hasAttribute("data-open")){ const d = document.querySelector(t.getAttribute("href")); if(d) d.open = true; }
   });
+  // No celular não existe hover: arrastar o dedo na foto alterna produto <-> no corpo.
+  (function(){
+    const grid = $("grid");
+    let media = null, x0 = 0, y0 = 0, arrastou = false;
+    grid.addEventListener("touchstart", e=>{
+      media = e.target.closest(".card-media.has-alt"); arrastou = false;
+      if(!media) return;
+      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+    }, {passive:true});
+    grid.addEventListener("touchmove", e=>{
+      if(!media) return;
+      const dx = e.touches[0].clientX - x0, dy = e.touches[0].clientY - y0;
+      if(Math.abs(dx) > 26 && Math.abs(dx) > Math.abs(dy)) arrastou = true;
+    }, {passive:true});
+    grid.addEventListener("touchend", ()=>{
+      if(media && arrastou) media.classList.toggle("show-alt");
+      media = null;
+    }, {passive:true});
+    // um arrasto não pode abrir o produto nem jogar na sacola
+    grid.addEventListener("click", e=>{
+      if(arrastou){ e.stopPropagation(); e.preventDefault(); arrastou = false; }
+    }, true);
+  })();
   document.addEventListener("keydown", e=>{
     if(e.key==="Escape"){ closeLayers(); closeMenu(); }
     if((e.key==="Enter"||e.key===" ") && e.target.matches && e.target.matches(".card-media[data-open-product]")){ e.preventDefault(); openProduct(e.target.dataset.openProduct); }
