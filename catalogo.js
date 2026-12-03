@@ -4,6 +4,11 @@
 // img  = foto do produto (a que aparece no card).
 // img2 = foto da peça no corpo (opcional). Quando existe, o card mostra ela
 //        ao passar o mouse, ou arrastando o dedo no celular, e ganha 2 bolinhas.
+// Versão das fotos. Sempre que trocar uma foto SEM trocar o nome do arquivo,
+// soma 1 aqui. Sem isso o navegador de quem já entrou no site continua
+// mostrando a foto velha por até 7 dias.
+window.FOTOS_V = "2";
+
 window.PRODUCTS = [
     {id:"lacoste-jaqueta", name:"Jaqueta Lacoste preta", brand:"Lacoste", cat:"moletons", price:159.90, compare:199.00, card:199.00, img:"img/lacoste.jpg", light:true},
     {id:"tommy-qz-preto", name:"Quarter zip Tommy preto", brand:"Tommy Hilfiger", cat:"moletons", price:159.90, compare:199.00, card:199.00, img:"img/tommy-preto.jpg", light:true},

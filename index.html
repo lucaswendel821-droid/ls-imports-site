@@ -677,6 +677,12 @@ footer{background:var(--bg-2);border-top:1px solid var(--line);padding-block:56p
   const wa = text => "https://wa.me/"+WA+"?text="+encodeURIComponent(text);
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  // As fotos ficam 7 dias guardadas no navegador do cliente. Quando uma foto é
+  // trocada sem mudar de nome, o navegador continua mostrando a antiga. Por isso
+  // cada foto sai com ?v=<FOTOS_V>: basta subir esse número no catalogo.js que
+  // todo mundo vê a foto nova na hora.
+  const FOTOS_V = window.FOTOS_V || "1";
+  const foto = s => s ? s + (s.includes("?") ? "&" : "?") + "v=" + FOTOS_V : s;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const state = {filter:"todas", q:"", bag:{}};
 
@@ -743,8 +749,8 @@ footer{background:var(--bg-2);border-top:1px solid var(--line);padding-block:56p
   function card(p){
     return `<article class="card${p.soldout?" soldout":""}">
       <div class="card-media cut${p.light?" light":""}${p.img2?" has-alt":""}" data-open-product="${p.id}" role="button" tabindex="0" aria-label="Ver ${esc(p.name)}">${tagOf(p)}
-        <img class="main" src="${p.img}" alt="${esc(p.name)}" loading="lazy">
-        ${p.img2?`<img class="alt" src="${p.img2}" alt="${esc(p.name)} no corpo" loading="lazy"><span class="dots" aria-hidden="true"><i></i><i></i></span>`:""}
+        <img class="main" src="${foto(p.img)}" alt="${esc(p.name)}" loading="lazy">
+        ${p.img2?`<img class="alt" src="${foto(p.img2)}" alt="${esc(p.name)} no corpo" loading="lazy"><span class="dots" aria-hidden="true"><i></i><i></i></span>`:""}
         <button class="quick" data-add="${p.id}" aria-label="Adicionar ${esc(p.name)} à sacola" ${p.soldout?"disabled":""}><svg><use href="#i-add"/></svg></button>
       </div>
       <div class="card-body"><span class="card-brand">${esc(p.brand)}</span><h3 class="card-name"><button data-open-product="${p.id}">${esc(p.name)}</button></h3>${priceOf(p)}</div>
@@ -764,7 +770,7 @@ footer{background:var(--bg-2);border-top:1px solid var(--line);padding-block:56p
     const n = items.reduce((s,x)=>s+x.q,0);
     $("bagCount").hidden = n===0; $("bagCount").textContent = n;
     $("bagList").innerHTML = items.length ? items.map(({p,q})=>`<li>
-        <div class="bag-thumb${p.light?" light":""}"><img src="${p.img}" alt=""></div>
+        <div class="bag-thumb${p.light?" light":""}"><img src="${foto(p.img)}" alt=""></div>
         <div><strong>${esc(p.name)}</strong><small>${brl(p.price)}${p.pre?" · pré-venda":""}</small>
           <div class="qty"><button data-dec="${p.id}" aria-label="Diminuir quantidade">−</button><span>${q}</span><button data-inc="${p.id}" aria-label="Aumentar quantidade">+</button></div></div>
         <div class="line-total">${brl(p.price*q)}</div></li>`).join("")
@@ -791,7 +797,7 @@ footer{background:var(--bg-2);border-top:1px solid var(--line);padding-block:56p
   function openProduct(id){
     const p = byId(id); if(!p) return;
     $("mMedia").className = "modal-media"+(p.light?" light":"");
-    $("mImg").src = p.img; $("mImg").alt = p.name;
+    $("mImg").src = foto(p.img); $("mImg").alt = p.name;
     $("mBrand").textContent = p.brand; $("mName").textContent = p.name;
     $("mPrice").innerHTML = `<strong>${brl(p.price)}</strong>${p.compare?`<s>${brl(p.compare)}</s>`:""}`;
     const faltam = p.semTamanho || [];

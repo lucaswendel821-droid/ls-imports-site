@@ -121,6 +121,8 @@ button{font:inherit;cursor:pointer;border:0;border-radius:12px}
   const TAMANHOS = ["P","M","G","GG"];
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const FOTOS_V = window.FOTOS_V || "1";
+  const foto = s => s ? s + (s.includes("?") ? "&" : "?") + "v=" + FOTOS_V : s;
   const brl = v => v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
   const CATS = {camisetas:"Camisetas", moletons:"Moletons e jaquetas", calcas:"Calças", tenis:"Tênis", chinelos:"Chinelos"};
   const LOTE_TOTAL = (window.LOTE && window.LOTE.total) || 6;
@@ -198,7 +200,7 @@ button{font:inherit;cursor:pointer;border:0;border-radius:12px}
     const precoBase = pre ? p.price : (p.pre && p.compare ? p.compare : p.price);
     return `
     <div class="item${v.soldout?" off":""}" data-id="${esc(p.id)}">
-      <img src="${esc(p.img)}" alt="" loading="lazy">
+      <img src="${esc(foto(p.img))}" alt="" loading="lazy">
       <div>
         <div class="marca">${esc(p.brand)}</div>
         <h3>${esc(p.name)}</h3>
