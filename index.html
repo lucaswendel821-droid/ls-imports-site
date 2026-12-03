@@ -804,7 +804,7 @@ footer{background:var(--bg-2);border-top:1px solid var(--line);padding-block:56p
          "Reserve agora sem pagar nada. Quando o lote fecha, eu confirmo contigo e peço ao fornecedor",
          "Chega em 1 a 2 dias depois que o lote fecha",
          `Pix, débito ou dinheiro: ${brl(p.price)} · cartão em até 3x: ${brl(cardOf(p))}`,
-         "Linha nacional",
+         p.origem || "Linha nacional",
          "Frete grátis em Andirá · Correios para todo o Brasil",
          "Numeração: me diga no WhatsApp qual é a sua"]
       : [p.natal?"Coleção de Natal · pré-venda, garanta a sua antes da chegada":(p.pre?"Pré-venda: garanta a sua antes da chegada":"Pronta entrega"), p.card&&p.card!==p.price?`Promoção no Pix. No cartão: ${brl(p.card)} em até 3x sem juros`:"Pix, débito, dinheiro ou crédito em até 3x sem juros", "Frete grátis em Andirá · Correios para todo o Brasil", tamInfo];

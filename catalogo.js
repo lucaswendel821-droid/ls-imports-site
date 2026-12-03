@@ -78,6 +78,17 @@ window.PRODUCTS = [
     {id:"balmain-nobuck", name:"Balmain nobuck preto monograma", brand:"Balmain", cat:"tenis", price:249.90, card:257.90, img:"img/tenis-balmain-nobuck.jpg", light:true},
     {id:"balmain-all-black", name:"Balmain couro todo preto", brand:"Balmain", cat:"tenis", price:249.90, card:257.90, img:"img/tenis-balmain-all-black.jpg", light:true},
 
+    // Tênis GG Platform (linha importada, solado alto). Categoria própria dentro da aba de tênis.
+    // Custo: R$200 por par no lote de 6 (lote todo: R$1.200).
+    // Preço normal: R$349,90 no Pix (lucro R$149,90 por par, margem 42,8%) / R$360,90 no cartão em 3x.
+    // Vem por lote de 6 pares (lote:true), com a etiqueta "Lote fechando" e o botão "Reservar no lote".
+    // origem = a linha que aparece no produto. Sem ela o site escreve "Linha nacional".
+    {id:"gg-preto-cinza", name:"GG Platform preto com monograma cinza", brand:"GG Platform", cat:"tenis", price:349.90, card:360.90, img:"img/tenis-gg-platform-preto-cinza.jpg", light:true, lote:true, origem:"Linha importada"},
+    {id:"gg-branco-listras", name:"GG Platform branco com listra verde e vermelha", brand:"GG Platform", cat:"tenis", price:349.90, card:360.90, img:"img/tenis-gg-platform-branco-listras.jpg", light:true, lote:true, origem:"Linha importada"},
+    {id:"gg-marinho", name:"GG Platform azul marinho e cinza", brand:"GG Platform", cat:"tenis", price:349.90, card:360.90, img:"img/tenis-gg-platform-marinho.jpg", light:true, lote:true, origem:"Linha importada"},
+    {id:"gg-preto-azul", name:"GG Platform preto com monograma azul", brand:"GG Platform", cat:"tenis", price:349.90, card:360.90, img:"img/tenis-gg-platform-preto-azul.jpg", light:true, lote:true, origem:"Linha importada"},
+    {id:"gg-all-black", name:"GG Platform all black", brand:"GG Platform", cat:"tenis", price:349.90, card:360.90, img:"img/tenis-gg-platform-all-black.jpg", light:true, lote:true, origem:"Linha importada"},
+
     // Tênis Mizuno Prophecy 15 (topo da linha importada). Categoria própria dentro da aba de tênis.
     // Cores normais: custo R$280 por par no lote.
     // Preço normal: R$369,90 no Pix (lucro R$89,90) / R$381,90 no cartão em 3x.
