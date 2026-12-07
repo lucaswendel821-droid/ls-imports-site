@@ -40,14 +40,16 @@ window.PRODUCTS = [
     {id:"basica-branca", name:"Camiseta básica branca", brand:"LS Seleção", cat:"camisetas", price:89.90, img:"img/basica-branca.jpg", light:true},
     {id:"basica-preta", name:"Camiseta básica preta", brand:"LS Seleção", cat:"camisetas", price:89.90, img:"img/basica-preta.jpg", light:true},
 
-    // Tênis Court Borough. Vêm por lote de 6 pares (lote:true).
-    {id:"cb-branco", name:"Court Borough branco", brand:"Court Borough", cat:"tenis", price:159.90, card:164.90, img:"img/tenis-cb-branco.jpg", light:true, lote:true},
-    {id:"cb-preto", name:"Court Borough preto", brand:"Court Borough", cat:"tenis", price:159.90, card:164.90, img:"img/tenis-cb-preto.jpg", light:true, lote:true},
-    {id:"cb-cinza-marinho", name:"Court Borough cinza e marinho", brand:"Court Borough", cat:"tenis", price:159.90, card:164.90, img:"img/tenis-cb-cinza-marinho.jpg", light:true, lote:true},
-    {id:"cb-azul-bebe", name:"Court Borough branco e azul bebê", brand:"Court Borough", cat:"tenis", price:159.90, card:164.90, img:"img/tenis-cb-azul-bebe.jpg", light:true, lote:true},
-    {id:"cb-marinho", name:"Court Borough branco e marinho", brand:"Court Borough", cat:"tenis", price:159.90, card:164.90, img:"img/tenis-cb-marinho.jpg", light:true, lote:true},
-    {id:"cb-royal", name:"Court Borough azul royal", brand:"Court Borough", cat:"tenis", price:159.90, card:164.90, img:"img/tenis-cb-royal.jpg", light:true, lote:true},
-    {id:"cb-vermelho", name:"Court Borough vermelho", brand:"Court Borough", cat:"tenis", price:159.90, card:164.90, img:"img/tenis-cb-vermelho.jpg", light:true, lote:true},
+    // Tênis Court Borough. Vêm por lote de 6 pares (lote:true) ou avulso pelos Correios.
+    // Custo: R$120 no avulso (frete do Correios por conta do cliente) ou R$100 + ~R$11
+    // de frete rateado no lote. Venda R$209,90 no Pix / R$216,90 no cartão em 3x.
+    {id:"cb-branco", name:"Court Borough branco", brand:"Court Borough", cat:"tenis", price:209.90, card:216.90, img:"img/tenis-cb-branco.jpg", light:true, lote:true},
+    {id:"cb-preto", name:"Court Borough preto", brand:"Court Borough", cat:"tenis", price:209.90, card:216.90, img:"img/tenis-cb-preto.jpg", light:true, lote:true},
+    {id:"cb-cinza-marinho", name:"Court Borough cinza e marinho", brand:"Court Borough", cat:"tenis", price:209.90, card:216.90, img:"img/tenis-cb-cinza-marinho.jpg", light:true, lote:true},
+    {id:"cb-azul-bebe", name:"Court Borough branco e azul bebê", brand:"Court Borough", cat:"tenis", price:209.90, card:216.90, img:"img/tenis-cb-azul-bebe.jpg", light:true, lote:true},
+    {id:"cb-marinho", name:"Court Borough branco e marinho", brand:"Court Borough", cat:"tenis", price:209.90, card:216.90, img:"img/tenis-cb-marinho.jpg", light:true, lote:true},
+    {id:"cb-royal", name:"Court Borough azul royal", brand:"Court Borough", cat:"tenis", price:209.90, card:216.90, img:"img/tenis-cb-royal.jpg", light:true, lote:true},
+    {id:"cb-vermelho", name:"Court Borough vermelho", brand:"Court Borough", cat:"tenis", price:209.90, card:216.90, img:"img/tenis-cb-vermelho.jpg", light:true, lote:true},
 
     // Tênis Grand Court. Categoria própria dentro da aba de tênis, fora do lote de 6.
     {id:"gc-preto", name:"Grand Court preto", brand:"Grand Court", cat:"tenis", price:199.90, card:206.90, img:"img/tenis-gc-preto.jpg", light:true},
