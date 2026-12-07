@@ -40,16 +40,16 @@ window.PRODUCTS = [
     {id:"basica-branca", name:"Camiseta básica branca", brand:"LS Seleção", cat:"camisetas", price:89.90, img:"img/basica-branca.jpg", light:true},
     {id:"basica-preta", name:"Camiseta básica preta", brand:"LS Seleção", cat:"camisetas", price:89.90, img:"img/basica-preta.jpg", light:true},
 
-    // Tênis Court Borough. Sob encomenda (encomenda:true): o fornecedor envia avulso pelos Correios.
+    // Tênis Court Borough. Como todos os tênis, o fornecedor envia avulso pelos Correios.
     // Custo: R$120 no avulso (frete do Correios por conta do cliente) ou R$100 + ~R$11
     // de frete rateado no lote. Venda R$209,90 no Pix / R$216,90 no cartão em 3x.
-    {id:"cb-branco", name:"Court Borough branco", brand:"Court Borough", cat:"tenis", price:209.90, card:216.90, img:"img/tenis-cb-branco.jpg", light:true, encomenda:true},
-    {id:"cb-preto", name:"Court Borough preto", brand:"Court Borough", cat:"tenis", price:209.90, card:216.90, img:"img/tenis-cb-preto.jpg", light:true, encomenda:true},
-    {id:"cb-cinza-marinho", name:"Court Borough cinza e marinho", brand:"Court Borough", cat:"tenis", price:209.90, card:216.90, img:"img/tenis-cb-cinza-marinho.jpg", light:true, encomenda:true},
-    {id:"cb-azul-bebe", name:"Court Borough branco e azul bebê", brand:"Court Borough", cat:"tenis", price:209.90, card:216.90, img:"img/tenis-cb-azul-bebe.jpg", light:true, encomenda:true},
-    {id:"cb-marinho", name:"Court Borough branco e marinho", brand:"Court Borough", cat:"tenis", price:209.90, card:216.90, img:"img/tenis-cb-marinho.jpg", light:true, encomenda:true},
-    {id:"cb-royal", name:"Court Borough azul royal", brand:"Court Borough", cat:"tenis", price:209.90, card:216.90, img:"img/tenis-cb-royal.jpg", light:true, encomenda:true},
-    {id:"cb-vermelho", name:"Court Borough vermelho", brand:"Court Borough", cat:"tenis", price:209.90, card:216.90, img:"img/tenis-cb-vermelho.jpg", light:true, encomenda:true},
+    {id:"cb-branco", name:"Court Borough branco", brand:"Court Borough", cat:"tenis", price:209.90, card:216.90, img:"img/tenis-cb-branco.jpg", light:true},
+    {id:"cb-preto", name:"Court Borough preto", brand:"Court Borough", cat:"tenis", price:209.90, card:216.90, img:"img/tenis-cb-preto.jpg", light:true},
+    {id:"cb-cinza-marinho", name:"Court Borough cinza e marinho", brand:"Court Borough", cat:"tenis", price:209.90, card:216.90, img:"img/tenis-cb-cinza-marinho.jpg", light:true},
+    {id:"cb-azul-bebe", name:"Court Borough branco e azul bebê", brand:"Court Borough", cat:"tenis", price:209.90, card:216.90, img:"img/tenis-cb-azul-bebe.jpg", light:true},
+    {id:"cb-marinho", name:"Court Borough branco e marinho", brand:"Court Borough", cat:"tenis", price:209.90, card:216.90, img:"img/tenis-cb-marinho.jpg", light:true},
+    {id:"cb-royal", name:"Court Borough azul royal", brand:"Court Borough", cat:"tenis", price:209.90, card:216.90, img:"img/tenis-cb-royal.jpg", light:true},
+    {id:"cb-vermelho", name:"Court Borough vermelho", brand:"Court Borough", cat:"tenis", price:209.90, card:216.90, img:"img/tenis-cb-vermelho.jpg", light:true},
 
     // Tênis Grand Court. Categoria própria dentro da aba de tênis, fora do lote de 6.
     {id:"gc-preto", name:"Grand Court preto", brand:"Grand Court", cat:"tenis", price:199.90, card:206.90, img:"img/tenis-gc-preto.jpg", light:true},
@@ -88,13 +88,12 @@ window.PRODUCTS = [
     // Tênis GG Platform (linha importada, solado alto). Categoria própria dentro da aba de tênis.
     // Custo: R$200 por par no lote de 6 (lote todo: R$1.200).
     // Preço normal: R$349,90 no Pix (lucro R$149,90 por par, margem 42,8%) / R$360,90 no cartão em 3x.
-    // Sob encomenda (encomenda:true): etiqueta "Sob encomenda" e frete pelos Correios por conta do cliente.
     // origem = a linha que aparece no produto. Sem ela o site escreve "Linha nacional".
-    {id:"gg-preto-cinza", name:"GG Platform preto com monograma cinza", brand:"GG Platform", cat:"tenis", price:349.90, card:360.90, img:"img/tenis-gg-platform-preto-cinza.jpg", light:true, encomenda:true, origem:"Linha importada"},
-    {id:"gg-branco-listras", name:"GG Platform branco com listra verde e vermelha", brand:"GG Platform", cat:"tenis", price:349.90, card:360.90, img:"img/tenis-gg-platform-branco-listras.jpg", light:true, encomenda:true, origem:"Linha importada"},
-    {id:"gg-marinho", name:"GG Platform azul marinho e cinza", brand:"GG Platform", cat:"tenis", price:349.90, card:360.90, img:"img/tenis-gg-platform-marinho.jpg", light:true, encomenda:true, origem:"Linha importada"},
-    {id:"gg-preto-azul", name:"GG Platform preto com monograma azul", brand:"GG Platform", cat:"tenis", price:349.90, card:360.90, img:"img/tenis-gg-platform-preto-azul.jpg", light:true, encomenda:true, origem:"Linha importada"},
-    {id:"gg-all-black", name:"GG Platform all black", brand:"GG Platform", cat:"tenis", price:349.90, card:360.90, img:"img/tenis-gg-platform-all-black.jpg", light:true, encomenda:true, origem:"Linha importada"},
+    {id:"gg-preto-cinza", name:"GG Platform preto com monograma cinza", brand:"GG Platform", cat:"tenis", price:349.90, card:360.90, img:"img/tenis-gg-platform-preto-cinza.jpg", light:true, origem:"Linha importada"},
+    {id:"gg-branco-listras", name:"GG Platform branco com listra verde e vermelha", brand:"GG Platform", cat:"tenis", price:349.90, card:360.90, img:"img/tenis-gg-platform-branco-listras.jpg", light:true, origem:"Linha importada"},
+    {id:"gg-marinho", name:"GG Platform azul marinho e cinza", brand:"GG Platform", cat:"tenis", price:349.90, card:360.90, img:"img/tenis-gg-platform-marinho.jpg", light:true, origem:"Linha importada"},
+    {id:"gg-preto-azul", name:"GG Platform preto com monograma azul", brand:"GG Platform", cat:"tenis", price:349.90, card:360.90, img:"img/tenis-gg-platform-preto-azul.jpg", light:true, origem:"Linha importada"},
+    {id:"gg-all-black", name:"GG Platform all black", brand:"GG Platform", cat:"tenis", price:349.90, card:360.90, img:"img/tenis-gg-platform-all-black.jpg", light:true, origem:"Linha importada"},
 
     // Tênis Mizuno Prophecy 15 (topo da linha importada). Categoria própria dentro da aba de tênis.
     // Cores normais: custo R$280 por par no lote.

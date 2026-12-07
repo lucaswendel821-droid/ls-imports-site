@@ -194,7 +194,6 @@ body.no-intro .hero-media img,body.no-intro .h1-line>span,body.no-intro .hero-su
 .tag.pre{background:var(--accent);color:var(--accent-ink)}
 .tag.out{background:var(--line-2);color:var(--soft)}
 .tag.natal{background:#c8102e;color:#fff;letter-spacing:.07em}
-.tag.enc{background:#0e5c2f;color:#fff;letter-spacing:.07em}
 .card.soldout .card-media img{filter:grayscale(1) brightness(.55)}
 .quick{position:absolute;right:10px;bottom:10px;z-index:2;width:42px;height:42px;display:grid;place-items:center;background:var(--bg);color:var(--fg);border:1px solid var(--line-2);transition:background .2s,color .2s}
 .quick svg{width:19px;height:19px}
@@ -512,7 +511,7 @@ footer{background:var(--bg-2);border-top:1px solid var(--line);padding-block:56p
         <div class="order-media"><img src="img/tenis-cb-royal.jpg" alt="Par de tênis azul royal com sola branca" loading="lazy"></div>
         <div class="order-copy">
           <h2 id="frete">Como funciona o envio</h2>
-          <p>Os tênis sob encomenda saem do fornecedor direto pra você pelos Correios. O frete é por conta do cliente e muda conforme a sua cidade. Coloque seu CEP aqui embaixo pra ver quanto fica.</p>
+          <p>Todos os tênis saem do fornecedor direto pra você pelos Correios. O frete é por conta do cliente e muda conforme a sua cidade. Coloque seu CEP aqui embaixo pra ver quanto fica.</p>
           <form class="frete-form" id="freteForm" novalidate>
             <input id="freteCep" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="Seu CEP" maxlength="9" aria-label="Seu CEP">
             <button class="btn btn-light" type="submit">Calcular</button>
@@ -586,7 +585,7 @@ footer{background:var(--bg-2);border-top:1px solid var(--line);padding-block:56p
         <a class="brand" href="#inicio"><img src="img/logo.png" alt=""><span>LS IMPORTS</span></a>
         <p style="color:var(--muted);max-width:30ch;margin:16px 0 0;font-size:15px">Moda masculina de grife em Andirá-PR, com envio para todo o Brasil.</p>
       </div>
-      <div><h4>Loja</h4><ul><li><a href="#loja">Todos os produtos</a></li><li><a href="#novidades">Novidades</a></li><li><a href="#loja" data-filter-link="ofertas">Ofertas</a></li><li><a href="#encomenda">Tênis sob encomenda</a></li><li><a href="#dicas">Dicas de look</a></li></ul></div>
+      <div><h4>Loja</h4><ul><li><a href="#loja">Todos os produtos</a></li><li><a href="#novidades">Novidades</a></li><li><a href="#loja" data-filter-link="ofertas">Ofertas</a></li><li><a href="#encomenda">Frete dos tênis</a></li><li><a href="#dicas">Dicas de look</a></li></ul></div>
       <div><h4>Ajuda</h4><ul><li><a href="#info-pagamento" data-open>Pagamento</a></li><li><a href="#info-entrega" data-open>Entrega e retirada</a></li><li><a href="#info-devolucao" data-open>Devoluções</a></li><li><a href="#info-tamanho" data-open>Tamanhos</a></li><li><a href="#sobre">Sobre a LS</a></li></ul></div>
       <div>
         <h4>Atendimento</h4>
@@ -740,7 +739,7 @@ footer{background:var(--bg-2);border-top:1px solid var(--line);padding-block:56p
     e.preventDefault();
     const r = await calcularFrete($("mCep").value, $("mFreteRes"));
     const p = byId($("mAdd").dataset.id);
-    if(r && p) $("mWa").href = wa(`Olá, LS Imports! Quero ${p.encomenda?"encomendar ":""}o ${p.name} (${brl(p.price)} no Pix). Minha numeração: ___ Meu CEP: ${r.cep} (${r.onde})`);
+    if(r && p) $("mWa").href = wa(`Olá, LS Imports! Quero o ${p.name} (${brl(p.price)} no Pix). Minha numeração: ___ Meu CEP: ${r.cep} (${r.onde})`);
   });
 
 
@@ -770,7 +769,6 @@ footer{background:var(--bg-2);border-top:1px solid var(--line);padding-block:56p
   }
   function tagOf(p){
     if(p.soldout) return '<span class="tag out">Esgotado</span>';
-    if(p.encomenda) return '<span class="tag enc">Sob encomenda</span>';
     if(p.natal) return '<span class="tag natal">🎄 Natal · Pré-venda</span>';
     if(p.pre) return '<span class="tag pre">Pré-venda</span>';
     if(p.compare) return '<span class="tag">Promoção</span>';
@@ -844,12 +842,12 @@ footer{background:var(--bg-2);border-top:1px solid var(--line);padding-block:56p
       : p.cat==="chinelos" ? "Numeração: me diga no WhatsApp qual é a sua"
       : faltam.length ? `Tamanhos disponíveis: ${TAMANHOS.filter(t=>!faltam.includes(t)).join(", ")} · ${faltam.join(" e ")} esgotado${faltam.length>1?"s":""}`
       : "Tamanho e caimento: a gente indica no WhatsApp";
-    const info = p.encomenda
-      ? ["Sob encomenda · o fornecedor envia direto pra você pelos Correios",
-         `Pix, débito ou dinheiro: ${brl(p.price)} · cartão em até 3x: ${brl(cardOf(p))}`,
-         p.origem || "Linha nacional",
-         "Frete pelos Correios por conta do cliente · calcule aqui embaixo pelo seu CEP",
-         "Numeração: me diga no WhatsApp qual é a sua"]
+    const info = p.cat==="tenis"
+      ? ["Enviado pelos Correios direto pra você",
+         p.card&&p.card!==p.price ? `Pix, débito ou dinheiro: ${brl(p.price)} · cartão em até 3x: ${brl(p.card)}` : "Pix, débito, dinheiro ou crédito em até 3x sem juros",
+         p.origem,
+         "Frete por conta do cliente · calcule aqui embaixo pelo seu CEP",
+         "Numeração: me diga no WhatsApp qual é a sua"].filter(Boolean)
       : [p.natal?"Coleção de Natal · pré-venda, garanta a sua antes da chegada":(p.pre?"Pré-venda: garanta a sua antes da chegada":"Pronta entrega"), p.card&&p.card!==p.price?`Promoção no Pix. No cartão: ${brl(p.card)} em até 3x sem juros`:"Pix, débito, dinheiro ou crédito em até 3x sem juros", "Frete grátis em Andirá · Correios para todo o Brasil", tamInfo];
     $("mInfo").innerHTML = info.map(t=>`<li>${esc(t)}</li>`).join("");
     $("mFrete").hidden = p.cat!=="tenis";
@@ -857,8 +855,8 @@ footer{background:var(--bg-2);border-top:1px solid var(--line);padding-block:56p
     $("mCep").value = ultimoCep;
     $("mAdd").dataset.id = p.id; $("mAdd").disabled = !!p.soldout;
     $("mAdd").lastChild.textContent = " Adicionar à sacola";
-    $("mWa").href = p.encomenda
-      ? wa(`Olá, LS Imports! Quero encomendar o ${p.name} (${brl(p.price)} no Pix). Minha numeração: ___ Meu CEP: ___`)
+    $("mWa").href = p.cat==="tenis"
+      ? wa(`Olá, LS Imports! Quero o ${p.name} (${brl(p.price)} no Pix). Minha numeração: ___ Meu CEP: ___`)
       : p.cat==="chinelos"
       ? wa(`Olá, LS Imports! Quero o ${p.name} (${brl(p.price)} no Pix) na pré-venda. Minha numeração: ___`)
       : wa(`Olá, LS Imports! Quero a ${p.name} (${brl(p.price)}). Tem no meu tamanho?`);
