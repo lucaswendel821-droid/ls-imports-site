@@ -194,7 +194,7 @@ body.no-intro .hero-media img,body.no-intro .h1-line>span,body.no-intro .hero-su
 .tag.pre{background:var(--accent);color:var(--accent-ink)}
 .tag.out{background:var(--line-2);color:var(--soft)}
 .tag.natal{background:#c8102e;color:#fff;letter-spacing:.07em}
-.tag.lote{background:#0e5c2f;color:#fff;letter-spacing:.07em}
+.tag.enc{background:#0e5c2f;color:#fff;letter-spacing:.07em}
 .card.soldout .card-media img{filter:grayscale(1) brightness(.55)}
 .quick{position:absolute;right:10px;bottom:10px;z-index:2;width:42px;height:42px;display:grid;place-items:center;background:var(--bg);color:var(--fg);border:1px solid var(--line-2);transition:background .2s,color .2s}
 .quick svg{width:19px;height:19px}
@@ -247,12 +247,17 @@ body.no-intro .hero-media img,body.no-intro .h1-line>span,body.no-intro .hero-su
 .facts strong{font:800 30px/1 var(--display)}
 .facts span{font-size:13px;color:var(--muted)}
 @media (min-width:900px){.order{grid-template-columns:1fr 1fr}.order-media{max-height:none;aspect-ratio:auto;min-height:480px}.order-copy{padding:56px}}
-/* placar do lote */
-.lote-bar{display:flex;gap:6px;margin:4px 0 10px}
-.lote-bar i{flex:1;height:10px;background:var(--line-2)}
-.lote-bar i.on{background:#0e5c2f}
-.facts span.lote-n{font:800 30px/1 var(--display);color:var(--fg)}
-.lote-txt{font-size:13px;color:var(--muted);margin-bottom:24px}
+/* calculadora de frete */
+.frete-form{display:flex;gap:8px;margin-bottom:12px}
+.frete-form input{flex:1 1 auto;min-width:0;height:52px;padding:0 14px;background:var(--bg);border:1px solid var(--line-2);border-radius:0;outline:none;font-size:16px;letter-spacing:.04em}
+.frete-form input:focus{border-color:var(--fg)}
+.frete-form .btn{padding:0 20px}
+.frete-res{font-size:14px;color:var(--muted);margin-bottom:24px;min-height:1.4em}
+.frete-res strong{color:var(--fg)}
+.frete-res ul{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.frete-res li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.frete-res li b{color:var(--fg);font-variant-numeric:tabular-nums}
+.frete-res small{display:block;font-size:12px;color:var(--dim)}
 
 /* dicas */
 .tips{display:grid;gap:28px}
@@ -448,7 +453,7 @@ footer{background:var(--bg-2);border-top:1px solid var(--line);padding-block:56p
         <button class="cat rv" data-cat="camisetas"><img src="img/cat-camisetas.jpg" alt="Camiseta listrada branca e azul marinho" style="object-position:50% 45%"><span class="cat-name">Camisetas<br>e blusas</span></button>
         <button class="cat rv" data-cat="moletons"><img src="img/trio-sentados.jpg" alt="Três amigos sentados na escada de jaqueta puffer, jaqueta de couro e moletom" style="object-position:30% 55%"><span class="cat-name">Moletons<br>e jaquetas</span></button>
         <button class="cat rv" data-cat="calcas"><img src="img/couro.jpg" alt="Calça jeans destroyed vestida" style="object-position:50% 88%"><span class="cat-name">Calças<br>e bermudas</span></button>
-        <button class="cat rv" data-cat="tenis"><img src="img/tenis-cb-branco.jpg" alt="Par de tênis branco com sola branca" style="object-position:50% 50%"><span class="cat-name">Tênis<small>Por lote</small></span></button>
+        <button class="cat rv" data-cat="tenis"><img src="img/tenis-cb-branco.jpg" alt="Par de tênis branco com sola branca" style="object-position:50% 50%"><span class="cat-name">Tênis<small>Para todo o Brasil</small></span></button>
         <button class="cat duo wide rv" data-cat="chinelos"><img src="img/chinelo-slide-creme.jpg" alt="Chinelo slide off white" style="object-position:50% 50%"><img src="img/chinelo-slide-preto.jpg" alt="Chinelo slide preto" style="object-position:50% 50%"><span class="cat-name">Chinelos<small>Pré-venda</small></span></button>
         <div class="cat soon rv"><span class="cat-name">Acessórios<small>Em breve</small></span></div>
       </div>
@@ -502,14 +507,13 @@ footer{background:var(--bg-2);border-top:1px solid var(--line);padding-block:56p
       <div class="order rv">
         <div class="order-media"><img src="img/tenis-cb-royal.jpg" alt="Par de tênis azul royal com sola branca" loading="lazy"></div>
         <div class="order-copy">
-          <h2>Como funciona o lote</h2>
-          <p>Os tênis vêm por lote de 6 pares. É isso que segura o preço: o frete é dividido entre todos em vez de cair em cima de um par só. Você reserva o seu agora sem pagar nada, e quando o lote fecha eu confirmo contigo antes de pedir.</p>
-          <div class="facts">
-            <div><span class="lote-n" id="loteN">0 de 6</span><span>pares reservados</span></div>
-            <div><strong>1 a 2 dias</strong><span>depois que o lote fecha</span></div>
-          </div>
-          <div class="lote-bar" id="loteBar"></div>
-          <p class="lote-txt" id="loteTxt">Quanto mais rápido fecha, mais rápido chega.</p>
+          <h2 id="frete">Como funciona o envio</h2>
+          <p>Os tênis sob encomenda saem do fornecedor direto pra você pelos Correios. O frete é por conta do cliente e muda conforme a sua cidade. Coloque seu CEP aqui embaixo pra ver quanto fica.</p>
+          <form class="frete-form" id="freteForm" novalidate>
+            <input id="freteCep" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="Seu CEP" maxlength="9" aria-label="Seu CEP">
+            <button class="btn btn-light" type="submit">Calcular</button>
+          </form>
+          <div class="frete-res" id="freteRes" aria-live="polite">Estimativa pra 1 par. O valor exato eu confirmo no WhatsApp antes de fechar.</div>
           <a class="btn btn-primary" target="_blank" rel="noopener" id="orderBtn" href="#"><svg><use href="#i-wa"/></svg> Tirar dúvida no WhatsApp</a>
         </div>
       </div>
@@ -652,10 +656,6 @@ footer{background:var(--bg-2);border-top:1px solid var(--line);padding-block:56p
       if(Array.isArray(v.semTamanho)) p.semTamanho = v.semTamanho.filter(t=>TAMANHOS.includes(t));
       p.natal = o.natal && p.pre;
     });
-    // placar do lote de tênis
-    const L = dados && dados._lote;
-    if(L && typeof L.reservados==="number") window.LOTE.reservados = Math.max(0, Math.min(window.LOTE.total, L.reservados|0));
-    renderLote();
     // peça esgotada não pode ficar na sacola de quem já tinha posto
     let mexeu = false;
     for(const id in state.bag){ const p = byId(id); if(p && p.soldout){ delete state.bag[id]; mexeu = true; } }
@@ -689,20 +689,39 @@ footer{background:var(--bg-2);border-top:1px solid var(--line);padding-block:56p
   // links de WhatsApp fixos
   document.querySelectorAll("[data-wa]").forEach(a=>a.href = wa(a.dataset.wa));
   $("vipBtn").href = wa("Olá, LS Imports! Quero garantir uma camiseta Celani na pré-venda por R$ 79,90. Cor (vermelho listrado, vermelho liso, azul royal, azul marinho ou azul claro): ___ Tamanho: ___");
-  $("orderBtn").href = wa("Olá, LS Imports! Tenho uma dúvida sobre o lote de tênis.");
+  $("orderBtn").href = wa("Olá, LS Imports! Tenho uma dúvida sobre o envio dos tênis.");
 
-  // placar do lote de tênis
-  function renderLote(){
-    const L = window.LOTE; if(!L || !$("loteN")) return;
-    const faltam = L.total - L.reservados;
-    $("loteN").textContent = `${L.reservados} de ${L.total}`;
-    $("loteBar").innerHTML = Array.from({length:L.total},(_,i)=>`<i class="${i<L.reservados?"on":""}"></i>`).join("");
-    $("loteTxt").textContent = faltam<=0
-      ? "Lote fechado! Chega em 1 a 2 dias. Me chame que eu aviso do próximo."
-      : faltam===1
-        ? "Falta 1 par pra fechar o lote. Reserve o seu e ele já vem nesse."
-        : `Faltam ${faltam} pares pra fechar o lote. Quanto mais rápido fecha, mais rápido chega.`;
-  }
+  // calculadora de frete (estimativa pelos valores do catalogo.js)
+  const CEP_UF = [[1000,19999,"SP"],[20000,28999,"RJ"],[29000,29999,"ES"],[30000,39999,"MG"],[40000,48999,"BA"],[49000,49999,"SE"],[50000,56999,"PE"],[57000,57999,"AL"],[58000,58999,"PB"],[59000,59999,"RN"],[60000,63999,"CE"],[64000,64999,"PI"],[65000,65999,"MA"],[66000,68899,"PA"],[68900,68999,"AP"],[69000,69299,"AM"],[69300,69399,"RR"],[69400,69899,"AM"],[69900,69999,"AC"],[70000,72799,"DF"],[72800,72999,"GO"],[73000,73699,"DF"],[73700,76799,"GO"],[76800,76999,"RO"],[77000,77999,"TO"],[78000,78899,"MT"],[79000,79999,"MS"],[80000,87999,"PR"],[88000,89999,"SC"],[90000,99999,"RS"]];
+  const ufDoCep = cep => { const n = +cep.slice(0,5); const f = CEP_UF.find(([a,b])=>n>=a&&n<=b); return f ? f[2] : null; };
+  const fmtCep = v => { const d = v.replace(/\D/g,"").slice(0,8); return d.length>5 ? d.slice(0,5)+"-"+d.slice(5) : d; };
+  $("freteCep").addEventListener("input", e=>{ e.target.value = fmtCep(e.target.value); });
+  $("freteForm").addEventListener("submit", async e=>{
+    e.preventDefault();
+    const cep = $("freteCep").value.replace(/\D/g,"");
+    const res = $("freteRes");
+    if(cep.length!==8){ res.textContent = "Digite os 8 números do CEP."; return; }
+    let uf = ufDoCep(cep), cidade = "";
+    res.textContent = "Calculando…";
+    try{
+      const ctl = new AbortController(); const t = setTimeout(()=>ctl.abort(), 4000);
+      const r = await fetch(`https://viacep.com.br/ws/${cep}/json/`, {signal:ctl.signal});
+      clearTimeout(t);
+      const j = r.ok ? await r.json() : null;
+      if(j && !j.erro){ cidade = j.localidade || ""; if(j.uf) uf = j.uf; }
+      else if(j && j.erro){ uf = null; }
+    }catch(err){}
+    const F = window.FRETE || {faixas:[]};
+    const fx = uf && F.faixas.find(f=>f.ufs.includes(uf));
+    if(!fx){ res.textContent = "Não achei esse CEP. Confere os números ou me chama no WhatsApp."; return; }
+    const onde = cidade ? `${cidade}/${uf}` : uf;
+    res.innerHTML = `Frete pra <strong>${esc(onde)}</strong>, 1 par:
+      <ul><li><span>PAC · ${esc(fx.pacDias)} dias úteis</span><b>cerca de ${brl(fx.pac)}</b></li>
+      <li><span>SEDEX · ${esc(fx.sedexDias)} dias úteis</span><b>cerca de ${brl(fx.sedex)}</b></li></ul>
+      <small>Estimativa. O valor exato eu confirmo no WhatsApp antes de fechar.</small>`;
+    $("orderBtn").href = wa(`Olá, LS Imports! Quero saber o frete de um tênis pro CEP ${fmtCep(cep)} (${onde}).`);
+  });
+
 
   // sacola salva só neste navegador
   try{ const saved = JSON.parse(localStorage.getItem("ls-bag")||"{}"); if(saved && typeof saved==="object") for(const k in saved){ if(byId(k) && saved[k]>0) state.bag[k] = Math.min(9, saved[k]|0); } }catch(e){}
@@ -730,7 +749,7 @@ footer{background:var(--bg-2);border-top:1px solid var(--line);padding-block:56p
   }
   function tagOf(p){
     if(p.soldout) return '<span class="tag out">Esgotado</span>';
-    if(p.lote) return '<span class="tag lote">Lote fechando</span>';
+    if(p.encomenda) return '<span class="tag enc">Sob encomenda</span>';
     if(p.natal) return '<span class="tag natal">🎄 Natal · Pré-venda</span>';
     if(p.pre) return '<span class="tag pre">Pré-venda</span>';
     if(p.compare) return '<span class="tag">Promoção</span>';
@@ -738,7 +757,6 @@ footer{background:var(--bg-2);border-top:1px solid var(--line);padding-block:56p
   }
   const cardOf = p => p.card || p.price;
   function noteOf(p){
-    if(p.lote) return `no Pix · ${brl(cardOf(p))} no cartão · preço do lote`;
     if(p.pre) return "Preço de pré-venda no Pix";
     if(p.card && p.card!==p.price) return `no Pix · ${brl(p.card)} no cartão em até 3x`;
     return "no Pix ou 3x sem juros";
@@ -780,7 +798,7 @@ footer{background:var(--bg-2);border-top:1px solid var(--line);padding-block:56p
     $("bagTotal").textContent = brl(total);
     $("bagCard").textContent = totalCard!==total ? `No cartão: ${brl(totalCard)} em até 3x sem juros` : "Ou em até 3x sem juros no cartão";
     $("bagCard").hidden = !items.length;
-    const msg = "Olá, LS Imports! Quero fazer este pedido pelo site:\n\n" + items.map(({p,q})=>`${q}x ${p.name} – ${brl(p.price*q)}${p.pre?" (pré-venda)":""}${p.compare&&!p.pre?" (promoção)":""}`).join("\n") + `\n\nTotal no Pix: ${brl(total)}` + (totalCard!==total?`\nTotal no cartão: ${brl(totalCard)}`:"") + `\nMeu tamanho: `;
+    const msg = "Olá, LS Imports! Quero fazer este pedido pelo site:\n\n" + items.map(({p,q})=>`${q}x ${p.name} – ${brl(p.price*q)}${p.pre?" (pré-venda)":""}${p.compare&&!p.pre?" (promoção)":""}`).join("\n") + `\n\nTotal no Pix: ${brl(total)}` + (totalCard!==total?`\nTotal no cartão: ${brl(totalCard)}`:"") + `\nMeu tamanho: ` + (items.some(x=>x.p.encomenda) ? `\nMeu CEP (pro frete dos Correios): ` : "");
     const co = $("checkout");
     co.href = items.length ? wa(msg) : "#";
     co.setAttribute("aria-disabled", items.length ? "false" : "true");
@@ -805,20 +823,18 @@ footer{background:var(--bg-2);border-top:1px solid var(--line);padding-block:56p
       : p.cat==="chinelos" ? "Numeração: me diga no WhatsApp qual é a sua"
       : faltam.length ? `Tamanhos disponíveis: ${TAMANHOS.filter(t=>!faltam.includes(t)).join(", ")} · ${faltam.join(" e ")} esgotado${faltam.length>1?"s":""}`
       : "Tamanho e caimento: a gente indica no WhatsApp";
-    const info = p.lote
-      ? [`Vem no lote de ${window.LOTE.total} pares · ${window.LOTE.reservados} já reservado${window.LOTE.reservados===1?"":"s"}`,
-         "Reserve agora sem pagar nada. Quando o lote fecha, eu confirmo contigo e peço ao fornecedor",
-         "Chega em 1 a 2 dias depois que o lote fecha",
+    const info = p.encomenda
+      ? ["Sob encomenda · o fornecedor envia direto pra você pelos Correios",
          `Pix, débito ou dinheiro: ${brl(p.price)} · cartão em até 3x: ${brl(cardOf(p))}`,
          p.origem || "Linha nacional",
-         "Frete grátis em Andirá · Correios para todo o Brasil",
+         "Frete por conta do cliente · calcule pelo seu CEP em \"Como funciona o envio\"",
          "Numeração: me diga no WhatsApp qual é a sua"]
       : [p.natal?"Coleção de Natal · pré-venda, garanta a sua antes da chegada":(p.pre?"Pré-venda: garanta a sua antes da chegada":"Pronta entrega"), p.card&&p.card!==p.price?`Promoção no Pix. No cartão: ${brl(p.card)} em até 3x sem juros`:"Pix, débito, dinheiro ou crédito em até 3x sem juros", "Frete grátis em Andirá · Correios para todo o Brasil", tamInfo];
     $("mInfo").innerHTML = info.map(t=>`<li>${esc(t)}</li>`).join("");
     $("mAdd").dataset.id = p.id; $("mAdd").disabled = !!p.soldout;
-    $("mAdd").lastChild.textContent = p.lote ? " Reservar no lote" : " Adicionar à sacola";
-    $("mWa").href = p.lote
-      ? wa(`Olá, LS Imports! Quero reservar o ${p.name} (${brl(p.price)} no Pix) no lote. Minha numeração: ___`)
+    $("mAdd").lastChild.textContent = " Adicionar à sacola";
+    $("mWa").href = p.encomenda
+      ? wa(`Olá, LS Imports! Quero encomendar o ${p.name} (${brl(p.price)} no Pix). Minha numeração: ___ Meu CEP: ___`)
       : p.cat==="chinelos"
       ? wa(`Olá, LS Imports! Quero o ${p.name} (${brl(p.price)} no Pix) na pré-venda. Minha numeração: ___`)
       : wa(`Olá, LS Imports! Quero a ${p.name} (${brl(p.price)}). Tem no meu tamanho?`);
@@ -913,7 +929,7 @@ footer{background:var(--bg-2);border-top:1px solid var(--line);padding-block:56p
   const onScroll = ()=> waF.classList.toggle("away", scrollY < innerHeight*0.6);
   addEventListener("scroll", onScroll, {passive:true}); onScroll();
 
-  renderFilters(); renderGrid(); renderBag(); renderLote();
+  renderFilters(); renderGrid(); renderBag();
   carregarEstoque();
 })();
 </script>

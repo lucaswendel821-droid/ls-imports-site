@@ -256,7 +256,7 @@ button{font:inherit;cursor:pointer;border:0;border-radius:12px}
       if(!itens.length) return "";
       return `<section class="grupo"><h2>${esc(nome)}</h2>${itens.map(itemHTML).join("")}</section>`;
     }).join("");
-    $("lista").innerHTML = grupos + loteHTML();
+    $("lista").innerHTML = grupos;
     marcar();
   }
 
