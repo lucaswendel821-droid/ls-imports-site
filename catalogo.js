@@ -111,10 +111,10 @@ window.PRODUCTS = [
 
 // Calculadora de frete do site (seção "Como funciona o envio").
 // O cliente digita o CEP e o site mostra uma ESTIMATIVA do frete dos Correios pra 1 par,
-// saindo de São Paulo. O valor exato é confirmado no WhatsApp.
+// saindo do Brás, em São Paulo (confirmado pelo Lucas). O valor exato é confirmado no WhatsApp.
 // Valores aproximados: quando souber os valores reais, é só trocar os números aqui.
 window.FRETE = {
-  origem: "São Paulo (SP)",
+  origem: "São Paulo (SP), Brás",
   faixas: [
     {ufs:["SP"],                          pac:24, sedex:32,  pacDias:"3 a 6",   sedexDias:"1 a 2"},
     {ufs:["PR","RJ","MG","SC"],           pac:29, sedex:48,  pacDias:"5 a 8",   sedexDias:"2 a 3"},
