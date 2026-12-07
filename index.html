@@ -740,7 +740,7 @@ footer{background:var(--bg-2);border-top:1px solid var(--line);padding-block:56p
     e.preventDefault();
     const r = await calcularFrete($("mCep").value, $("mFreteRes"));
     const p = byId($("mAdd").dataset.id);
-    if(r && p) $("mWa").href = wa(`Olá, LS Imports! Quero encomendar o ${p.name} (${brl(p.price)} no Pix). Minha numeração: ___ Meu CEP: ${r.cep} (${r.onde})`);
+    if(r && p) $("mWa").href = wa(`Olá, LS Imports! Quero ${p.encomenda?"encomendar ":""}o ${p.name} (${brl(p.price)} no Pix). Minha numeração: ___ Meu CEP: ${r.cep} (${r.onde})`);
   });
 
 
@@ -819,7 +819,7 @@ footer{background:var(--bg-2);border-top:1px solid var(--line);padding-block:56p
     $("bagTotal").textContent = brl(total);
     $("bagCard").textContent = totalCard!==total ? `No cartão: ${brl(totalCard)} em até 3x sem juros` : "Ou em até 3x sem juros no cartão";
     $("bagCard").hidden = !items.length;
-    const msg = "Olá, LS Imports! Quero fazer este pedido pelo site:\n\n" + items.map(({p,q})=>`${q}x ${p.name} – ${brl(p.price*q)}${p.pre?" (pré-venda)":""}${p.compare&&!p.pre?" (promoção)":""}`).join("\n") + `\n\nTotal no Pix: ${brl(total)}` + (totalCard!==total?`\nTotal no cartão: ${brl(totalCard)}`:"") + `\nMeu tamanho: ` + (items.some(x=>x.p.encomenda) ? `\nMeu CEP (pro frete dos Correios): ` : "");
+    const msg = "Olá, LS Imports! Quero fazer este pedido pelo site:\n\n" + items.map(({p,q})=>`${q}x ${p.name} – ${brl(p.price*q)}${p.pre?" (pré-venda)":""}${p.compare&&!p.pre?" (promoção)":""}`).join("\n") + `\n\nTotal no Pix: ${brl(total)}` + (totalCard!==total?`\nTotal no cartão: ${brl(totalCard)}`:"") + `\nMeu tamanho: ` + (items.some(x=>x.p.cat==="tenis") ? `\nMeu CEP (pro frete dos Correios): ` : "");
     const co = $("checkout");
     co.href = items.length ? wa(msg) : "#";
     co.setAttribute("aria-disabled", items.length ? "false" : "true");
@@ -852,7 +852,7 @@ footer{background:var(--bg-2);border-top:1px solid var(--line);padding-block:56p
          "Numeração: me diga no WhatsApp qual é a sua"]
       : [p.natal?"Coleção de Natal · pré-venda, garanta a sua antes da chegada":(p.pre?"Pré-venda: garanta a sua antes da chegada":"Pronta entrega"), p.card&&p.card!==p.price?`Promoção no Pix. No cartão: ${brl(p.card)} em até 3x sem juros`:"Pix, débito, dinheiro ou crédito em até 3x sem juros", "Frete grátis em Andirá · Correios para todo o Brasil", tamInfo];
     $("mInfo").innerHTML = info.map(t=>`<li>${esc(t)}</li>`).join("");
-    $("mFrete").hidden = !p.encomenda;
+    $("mFrete").hidden = p.cat!=="tenis";
     $("mFreteRes").hidden = true; $("mFreteRes").textContent = "";
     $("mCep").value = ultimoCep;
     $("mAdd").dataset.id = p.id; $("mAdd").disabled = !!p.soldout;
