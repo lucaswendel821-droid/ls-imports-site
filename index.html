@@ -254,9 +254,13 @@ body.no-intro .hero-media img,body.no-intro .h1-line>span,body.no-intro .hero-su
 .frete-form .btn{padding:0 20px}
 .frete-res{font-size:14px;color:var(--muted);margin-bottom:24px;min-height:1.4em}
 .frete-res strong{color:var(--fg)}
-.frete-res ul{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
-.frete-res li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:6px}
-.frete-res li b{color:var(--fg);font-variant-numeric:tabular-nums}
+.frete-rows{display:grid;gap:6px;margin:8px 0}
+.frete-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.frete-row b{color:var(--fg);font-variant-numeric:tabular-nums}
+.modal-body .frete-form{margin:0}
+.modal-body .frete-form input{height:46px;background:var(--bg-2)}
+.modal-body .frete-form .btn{min-height:46px}
+.modal-body .frete-res{margin-bottom:10px}
 .frete-res small{display:block;font-size:12px;color:var(--dim)}
 
 /* dicas */
@@ -620,6 +624,11 @@ footer{background:var(--bg-2);border-top:1px solid var(--line);padding-block:56p
       <h3 id="mName"></h3>
       <div class="price" id="mPrice"></div>
       <ul id="mInfo"></ul>
+      <form class="frete-form" id="mFrete" novalidate hidden>
+        <input id="mCep" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="Seu CEP" maxlength="9" aria-label="Seu CEP pra calcular o frete">
+        <button class="btn btn-light" type="submit">Calcular frete</button>
+      </form>
+      <div class="frete-res" id="mFreteRes" aria-live="polite" hidden></div>
       <div class="modal-actions">
         <button class="btn btn-primary" id="mAdd"><svg><use href="#i-add"/></svg> Adicionar à sacola</button>
         <a class="btn btn-line" id="mWa" target="_blank" rel="noopener" href="#"><svg><use href="#i-wa"/></svg> Pedir no WhatsApp</a>
@@ -695,12 +704,11 @@ footer{background:var(--bg-2);border-top:1px solid var(--line);padding-block:56p
   const CEP_UF = [[1000,19999,"SP"],[20000,28999,"RJ"],[29000,29999,"ES"],[30000,39999,"MG"],[40000,48999,"BA"],[49000,49999,"SE"],[50000,56999,"PE"],[57000,57999,"AL"],[58000,58999,"PB"],[59000,59999,"RN"],[60000,63999,"CE"],[64000,64999,"PI"],[65000,65999,"MA"],[66000,68899,"PA"],[68900,68999,"AP"],[69000,69299,"AM"],[69300,69399,"RR"],[69400,69899,"AM"],[69900,69999,"AC"],[70000,72799,"DF"],[72800,72999,"GO"],[73000,73699,"DF"],[73700,76799,"GO"],[76800,76999,"RO"],[77000,77999,"TO"],[78000,78899,"MT"],[79000,79999,"MS"],[80000,87999,"PR"],[88000,89999,"SC"],[90000,99999,"RS"]];
   const ufDoCep = cep => { const n = +cep.slice(0,5); const f = CEP_UF.find(([a,b])=>n>=a&&n<=b); return f ? f[2] : null; };
   const fmtCep = v => { const d = v.replace(/\D/g,"").slice(0,8); return d.length>5 ? d.slice(0,5)+"-"+d.slice(5) : d; };
-  $("freteCep").addEventListener("input", e=>{ e.target.value = fmtCep(e.target.value); });
-  $("freteForm").addEventListener("submit", async e=>{
-    e.preventDefault();
-    const cep = $("freteCep").value.replace(/\D/g,"");
-    const res = $("freteRes");
-    if(cep.length!==8){ res.textContent = "Digite os 8 números do CEP."; return; }
+  let ultimoCep = "";
+  async function calcularFrete(cepRaw, res){
+    const cep = cepRaw.replace(/\D/g,"");
+    res.hidden = false;
+    if(cep.length!==8){ res.textContent = "Digite os 8 números do CEP."; return null; }
     let uf = ufDoCep(cep), cidade = "";
     res.textContent = "Calculando…";
     try{
@@ -713,13 +721,26 @@ footer{background:var(--bg-2);border-top:1px solid var(--line);padding-block:56p
     }catch(err){}
     const F = window.FRETE || {faixas:[]};
     const fx = uf && F.faixas.find(f=>f.ufs.includes(uf));
-    if(!fx){ res.textContent = "Não achei esse CEP. Confere os números ou me chama no WhatsApp."; return; }
+    if(!fx){ res.textContent = "Não achei esse CEP. Confere os números ou me chama no WhatsApp."; return null; }
     const onde = cidade ? `${cidade}/${uf}` : uf;
+    ultimoCep = fmtCep(cep);
     res.innerHTML = `Frete pra <strong>${esc(onde)}</strong>, 1 par:
-      <ul><li><span>PAC · ${esc(fx.pacDias)} dias úteis</span><b>cerca de ${brl(fx.pac)}</b></li>
-      <li><span>SEDEX · ${esc(fx.sedexDias)} dias úteis</span><b>cerca de ${brl(fx.sedex)}</b></li></ul>
+      <div class="frete-rows"><div class="frete-row"><span>PAC · ${esc(fx.pacDias)} dias úteis</span><b>cerca de ${brl(fx.pac)}</b></div>
+      <div class="frete-row"><span>SEDEX · ${esc(fx.sedexDias)} dias úteis</span><b>cerca de ${brl(fx.sedex)}</b></div></div>
       <small>Estimativa. O valor exato eu confirmo no WhatsApp antes de fechar.</small>`;
-    $("orderBtn").href = wa(`Olá, LS Imports! Quero saber o frete de um tênis pro CEP ${fmtCep(cep)} (${onde}).`);
+    return {cep: ultimoCep, onde};
+  }
+  ["freteCep","mCep"].forEach(id=>$(id).addEventListener("input", e=>{ e.target.value = fmtCep(e.target.value); }));
+  $("freteForm").addEventListener("submit", async e=>{
+    e.preventDefault();
+    const r = await calcularFrete($("freteCep").value, $("freteRes"));
+    if(r) $("orderBtn").href = wa(`Olá, LS Imports! Quero saber o frete de um tênis pro CEP ${r.cep} (${r.onde}).`);
+  });
+  $("mFrete").addEventListener("submit", async e=>{
+    e.preventDefault();
+    const r = await calcularFrete($("mCep").value, $("mFreteRes"));
+    const p = byId($("mAdd").dataset.id);
+    if(r && p) $("mWa").href = wa(`Olá, LS Imports! Quero encomendar o ${p.name} (${brl(p.price)} no Pix). Minha numeração: ___ Meu CEP: ${r.cep} (${r.onde})`);
   });
 
 
@@ -827,10 +848,13 @@ footer{background:var(--bg-2);border-top:1px solid var(--line);padding-block:56p
       ? ["Sob encomenda · o fornecedor envia direto pra você pelos Correios",
          `Pix, débito ou dinheiro: ${brl(p.price)} · cartão em até 3x: ${brl(cardOf(p))}`,
          p.origem || "Linha nacional",
-         "Frete por conta do cliente · calcule pelo seu CEP em \"Como funciona o envio\"",
+         "Frete pelos Correios por conta do cliente · calcule aqui embaixo pelo seu CEP",
          "Numeração: me diga no WhatsApp qual é a sua"]
       : [p.natal?"Coleção de Natal · pré-venda, garanta a sua antes da chegada":(p.pre?"Pré-venda: garanta a sua antes da chegada":"Pronta entrega"), p.card&&p.card!==p.price?`Promoção no Pix. No cartão: ${brl(p.card)} em até 3x sem juros`:"Pix, débito, dinheiro ou crédito em até 3x sem juros", "Frete grátis em Andirá · Correios para todo o Brasil", tamInfo];
     $("mInfo").innerHTML = info.map(t=>`<li>${esc(t)}</li>`).join("");
+    $("mFrete").hidden = !p.encomenda;
+    $("mFreteRes").hidden = true; $("mFreteRes").textContent = "";
+    $("mCep").value = ultimoCep;
     $("mAdd").dataset.id = p.id; $("mAdd").disabled = !!p.soldout;
     $("mAdd").lastChild.textContent = " Adicionar à sacola";
     $("mWa").href = p.encomenda
