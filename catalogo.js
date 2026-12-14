@@ -95,6 +95,12 @@ window.PRODUCTS = [
     {id:"gg-preto-azul", name:"GG Platform preto com monograma azul", brand:"GG Platform", cat:"tenis", price:349.90, card:360.90, img:"img/tenis-gg-platform-preto-azul.jpg", light:true, origem:"Linha importada"},
     {id:"gg-all-black", name:"GG Platform all black", brand:"GG Platform", cat:"tenis", price:349.90, card:360.90, img:"img/tenis-gg-platform-all-black.jpg", light:true, origem:"Linha importada"},
 
+    // Tênis Jordan Low. Todas as numerações. Avulso pelos Correios, frete por conta do cliente.
+    // Custo: R$150 por par. Preço: R$249,90 no Pix (lucro R$99,90, margem 40%) / R$257,90 no cartão em 3x.
+    {id:"jordan-low-cinza", name:"Jordan Low cinza e branco", brand:"Jordan Low", cat:"tenis", price:249.90, card:257.90, img:"img/tenis-jordan-low-cinza.jpg", light:true},
+    {id:"jordan-low-preto-verniz", name:"Jordan Low preto verniz", brand:"Jordan Low", cat:"tenis", price:249.90, card:257.90, img:"img/tenis-jordan-low-preto-verniz.jpg", light:true},
+    {id:"jordan-low-royal", name:"Jordan Low preto e azul royal", brand:"Jordan Low", cat:"tenis", price:249.90, card:257.90, img:"img/tenis-jordan-low-royal.jpg", light:true},
+
     // Tênis Mizuno Prophecy 15 (topo da linha importada). Categoria própria dentro da aba de tênis.
     // Cores normais: custo R$280 por par no lote.
     // Preço normal: R$369,90 no Pix (lucro R$89,90) / R$381,90 no cartão em 3x.
