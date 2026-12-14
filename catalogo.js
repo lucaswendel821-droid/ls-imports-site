@@ -13,7 +13,7 @@ window.PRODUCTS = [
     {id:"lacoste-jaqueta", name:"Jaqueta Lacoste preta", brand:"Lacoste", cat:"moletons", price:159.90, compare:199.00, card:199.00, img:"img/lacoste.jpg", light:true},
     {id:"tommy-qz-preto", name:"Quarter zip Tommy preto", brand:"Tommy Hilfiger", cat:"moletons", price:159.90, compare:199.00, card:199.00, img:"img/tommy-preto.jpg", light:true},
     {id:"tommy-qz-off", name:"Quarter zip Tommy off white", brand:"Tommy Hilfiger", cat:"moletons", price:159.90, compare:199.00, card:199.00, img:"img/tommy-off.jpg", light:true},
-    {id:"xo-preta", name:"Calça jeans XO preta", brand:"XO", cat:"calcas", price:199.90, img:"img/jeans-preto.jpg", light:true},
+    {id:"xo-preta", name:"Calça jeans XO preta", brand:"XO", cat:"calcas", price:199.90, img:"img/jeans-preto.jpg", light:true, soldout:true},
     {id:"xo-cinza", name:"Calça jeans XO cinza marmorizada", brand:"XO", cat:"calcas", price:199.90, img:"img/jeans-cinza.jpg", light:true},
     {id:"xo-grafite", name:"Calça jeans XO grafite estonada", brand:"XO", cat:"calcas", price:199.90, img:"img/jeans-grafite.jpg", light:true},
 
@@ -43,13 +43,13 @@ window.PRODUCTS = [
     // Tênis Court Borough. Como todos os tênis, o fornecedor envia avulso pelos Correios.
     // Custo: R$120 no avulso (frete do Correios por conta do cliente) ou R$100 + ~R$11
     // de frete rateado no lote. Venda R$209,90 no Pix / R$216,90 no cartão em 3x.
-    {id:"cb-branco", name:"Court Borough branco", brand:"Court Borough", cat:"tenis", price:209.90, card:216.90, img:"img/tenis-cb-branco.jpg", light:true},
-    {id:"cb-preto", name:"Court Borough preto", brand:"Court Borough", cat:"tenis", price:209.90, card:216.90, img:"img/tenis-cb-preto.jpg", light:true},
-    {id:"cb-cinza-marinho", name:"Court Borough cinza e marinho", brand:"Court Borough", cat:"tenis", price:209.90, card:216.90, img:"img/tenis-cb-cinza-marinho.jpg", light:true},
-    {id:"cb-azul-bebe", name:"Court Borough branco e azul bebê", brand:"Court Borough", cat:"tenis", price:209.90, card:216.90, img:"img/tenis-cb-azul-bebe.jpg", light:true},
-    {id:"cb-marinho", name:"Court Borough branco e marinho", brand:"Court Borough", cat:"tenis", price:209.90, card:216.90, img:"img/tenis-cb-marinho.jpg", light:true},
-    {id:"cb-royal", name:"Court Borough azul royal", brand:"Court Borough", cat:"tenis", price:209.90, card:216.90, img:"img/tenis-cb-royal.jpg", light:true},
-    {id:"cb-vermelho", name:"Court Borough vermelho", brand:"Court Borough", cat:"tenis", price:209.90, card:216.90, img:"img/tenis-cb-vermelho.jpg", light:true},
+    {id:"cb-branco", name:"Court Borough branco", brand:"Court Borough", cat:"tenis", price:209.90, card:216.90, img:"img/tenis-cb-branco.jpg", light:true, soldout:true},
+    {id:"cb-preto", name:"Court Borough preto", brand:"Court Borough", cat:"tenis", price:209.90, card:216.90, img:"img/tenis-cb-preto.jpg", light:true, soldout:true},
+    {id:"cb-cinza-marinho", name:"Court Borough cinza e marinho", brand:"Court Borough", cat:"tenis", price:209.90, card:216.90, img:"img/tenis-cb-cinza-marinho.jpg", light:true, soldout:true},
+    {id:"cb-azul-bebe", name:"Court Borough branco e azul bebê", brand:"Court Borough", cat:"tenis", price:209.90, card:216.90, img:"img/tenis-cb-azul-bebe.jpg", light:true, soldout:true},
+    {id:"cb-marinho", name:"Court Borough branco e marinho", brand:"Court Borough", cat:"tenis", price:209.90, card:216.90, img:"img/tenis-cb-marinho.jpg", light:true, soldout:true},
+    {id:"cb-royal", name:"Court Borough azul royal", brand:"Court Borough", cat:"tenis", price:209.90, card:216.90, img:"img/tenis-cb-royal.jpg", light:true, soldout:true},
+    {id:"cb-vermelho", name:"Court Borough vermelho", brand:"Court Borough", cat:"tenis", price:209.90, card:216.90, img:"img/tenis-cb-vermelho.jpg", light:true, soldout:true},
 
     // Tênis Grand Court. Categoria própria dentro da aba de tênis, fora do lote de 6.
     {id:"gc-preto", name:"Grand Court preto", brand:"Grand Court", cat:"tenis", price:199.90, card:206.90, img:"img/tenis-gc-preto.jpg", light:true},
