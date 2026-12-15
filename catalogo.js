@@ -100,6 +100,7 @@ window.PRODUCTS = [
     {id:"jordan-low-cinza", name:"Jordan Low cinza e branco", brand:"Jordan Low", cat:"tenis", price:249.90, card:257.90, img:"img/tenis-jordan-low-cinza.jpg", light:true},
     {id:"jordan-low-preto-verniz", name:"Jordan Low preto verniz", brand:"Jordan Low", cat:"tenis", price:249.90, card:257.90, img:"img/tenis-jordan-low-preto-verniz.jpg", light:true},
     {id:"jordan-low-royal", name:"Jordan Low preto e azul royal", brand:"Jordan Low", cat:"tenis", price:249.90, card:257.90, img:"img/tenis-jordan-low-royal.jpg", light:true},
+    {id:"jordan-low-marinho", name:"Jordan Low azul marinho e branco", brand:"Jordan Low", cat:"tenis", price:249.90, card:257.90, img:"img/tenis-jordan-low-marinho.jpg", light:true},
 
     // Tênis Mizuno Prophecy 15 (topo da linha importada). Categoria própria dentro da aba de tênis.
     // Cores normais: custo R$280 por par no lote.
